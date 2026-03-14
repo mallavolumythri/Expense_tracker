@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="container" id="loginPage">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Enter Email">
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="login()">Login</button>
+</div>
+
+<!-- APP -->
+<div id="appPage" class="hidden">
+
+    <header class="app-header">
+        <h1>Expense Tracker</h1>
+        <p id="welcome"></p>
+
+        <div class="top-buttons">
+            <button onclick="toggleDark()">🌙 Dark</button>
+            <button class="logout" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main class="app-container">
+
+        <!-- Budget -->
+        <section class="card">
+            <input type="number" id="budget" placeholder="Set Monthly Budget">
+            <button onclick="setBudget()">Set Budget</button>
+            <p id="budgetInfo"></p>
+
+            <div class="progress">
+                <div id="progressBar"></div>
+            </div>
+        </section>
+
+        <!-- Add Expense -->
+        <section class="card">
+            <input type="number" id="amount" placeholder="Amount">
+            <select id="category">
+                <option>Food</option>
+                <option>Transport</option>
+                <option>Shopping</option>
+                <option>Bills</option>
+                <option>Savings</option>
+                <option>EMI</option>
+                <option>Loan</option>
+                <option>Rent</option>
+                <option>Others</option>
+            </select>
+            <button onclick="addExpense()">Add Expense</button>
+            <button onclick="exportCSV()">Export to Excel</button>
+        </section>
+
+        <!-- Current Month -->
+        <section class="card">
+            <h3>Total Spent: ₹<span id="total">0</span></h3>
+            <ul id="expenseList"></ul>
+        </section>
+
+        <!-- Last Month -->
+        <section class="card">
+            <h3>Last Month Spending</h3>
+            <h2>₹<span id="lastMonthTotal">0</span></h2>
+        </section>
+
+        <!-- Chart -->
+        <section class="card">
+            <canvas id="expenseChart"></canvas>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
